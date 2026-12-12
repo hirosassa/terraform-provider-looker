@@ -8,14 +8,14 @@ import (
 )
 
 var (
-	testAccProviders map[string]*schema.Provider
-	testAccProvider  *schema.Provider
+	testAccProviderFactories map[string]func() (*schema.Provider, error)
+	testAccProvider          *schema.Provider
 )
 
 func init() {
 	testAccProvider = Provider()
-	testAccProviders = map[string]*schema.Provider{
-		"looker": testAccProvider,
+	testAccProviderFactories = map[string]func() (*schema.Provider, error){
+		"looker": func() (*schema.Provider, error) { return testAccProvider, nil },
 	}
 }
 

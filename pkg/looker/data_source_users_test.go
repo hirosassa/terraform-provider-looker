@@ -9,8 +9,8 @@ import (
 func TestAccDataSourceUsers(t *testing.T) {
 	dataSourceName := "data.looker_users.test"
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testAccProviders,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccDataSourceUsersConfig(),
