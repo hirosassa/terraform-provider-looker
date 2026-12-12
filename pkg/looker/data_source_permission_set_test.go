@@ -13,8 +13,8 @@ func TestAccDataSourcePermissionSet(t *testing.T) {
 	dataSourceName := "data.looker_permission_set.test"
 
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testAccProviders,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
 		Steps: []resource.TestStep{
 			{
 				Config: permissionSetConfig(name) + `

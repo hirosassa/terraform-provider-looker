@@ -16,8 +16,8 @@ func TestAcc_UserAttribute(t *testing.T) {
 	name2 := acctest.RandStringFromCharSet(10, acctest.CharSetAlpha)
 
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testAccProviders,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
 		Steps: []resource.TestStep{
 			// Test: Create
 			{
@@ -54,8 +54,8 @@ func TestAcc_UserAttributeWithDefaultValue(t *testing.T) {
 	defaultValue2 := "<0, >=0, NULL"
 
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testAccProviders,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
 		Steps: []resource.TestStep{
 			// Test: Create
 			{

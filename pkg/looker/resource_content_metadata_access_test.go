@@ -17,8 +17,8 @@ func TestAcc_ContentMetadataAccess_Group(t *testing.T) {
 	groupName := strings.ToUpper(acctest.RandStringFromCharSet(10, acctest.CharSetAlpha))
 
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testAccProviders,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
 		Steps: []resource.TestStep{
 			{
 				Config: contentMetadataAccessConfigGroup(folderName, groupName, "view"),
@@ -50,8 +50,8 @@ func TestAcc_ContentMetadataAccess_User(t *testing.T) {
 	userName := strings.ToUpper(acctest.RandStringFromCharSet(10, acctest.CharSetAlpha))
 
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testAccProviders,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
 		Steps: []resource.TestStep{
 			{
 				Config: contentMetadataAccessConfigUser(folderName, userName, "view"),
@@ -74,8 +74,8 @@ func TestAcc_ContentMetadataAccess_User(t *testing.T) {
 
 func TestAcc_ContentMetadataAccess_InvalidID(t *testing.T) {
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testAccProviders,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
 		Steps: []resource.TestStep{
 			{
 				Config: `

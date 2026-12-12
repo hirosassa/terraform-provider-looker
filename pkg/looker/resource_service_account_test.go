@@ -15,9 +15,9 @@ func TestAcc_ServiceAccount(t *testing.T) {
 	name := acctest.RandStringFromCharSet(10, acctest.CharSetAlpha)
 
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:     func() { testAccPreCheck(t) },
-		Providers:    testAccProviders,
-		CheckDestroy: testAccCheckServiceAccountDestroy,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
+		CheckDestroy:      testAccCheckServiceAccountDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: serviceAccountConfig(name),
@@ -40,9 +40,9 @@ func TestAcc_ServiceAccountUpdate(t *testing.T) {
 	updatedName := acctest.RandStringFromCharSet(10, acctest.CharSetAlpha)
 
 	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:     func() { testAccPreCheck(t) },
-		Providers:    testAccProviders,
-		CheckDestroy: testAccCheckServiceAccountDestroy,
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
+		CheckDestroy:      testAccCheckServiceAccountDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: serviceAccountConfig(name),
