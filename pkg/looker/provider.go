@@ -2,6 +2,7 @@ package looker
 
 import (
 	"context"
+	"math"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -87,6 +88,9 @@ func providerConfigure(ctx context.Context, d *schema.ResourceData) (interface{}
 	clientSecret := d.Get("client_secret").(string)
 	apiVersion := d.Get("api_version").(string)
 	timeout := d.Get("timeout").(int)
+	if timeout < 0 || timeout > math.MaxInt32 {
+		return nil, diag.Errorf("timeout must be between 0 and %d, got %d", math.MaxInt32, timeout)
+	}
 
 	apiSettings := rtl.ApiSettings{
 		BaseUrl:      baseUrl,
