@@ -1,6 +1,7 @@
 package looker
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -53,7 +54,7 @@ func testAccCheckUserAttributeGroupValueExists(n string) resource.TestCheckFunc 
 			return fmt.Errorf("user attribute group value setting not found from resources: %s", n)
 		}
 		if rs.Primary.ID == "" {
-			return fmt.Errorf("no user attribute group value setting ID is set")
+			return errors.New("no user attribute group value setting ID is set")
 		}
 
 		_, userAttributeIDString, err := parseTwoPartID(rs.Primary.ID)

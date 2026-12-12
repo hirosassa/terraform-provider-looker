@@ -23,7 +23,7 @@ func TestAcc_User(t *testing.T) {
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr("looker_user.test", "first_name", name),
 					resource.TestCheckResourceAttr("looker_user.test", "last_name", name),
-					resource.TestCheckResourceAttr("looker_user.test", "email", fmt.Sprintf("%s@example.com", name)),
+					resource.TestCheckResourceAttr("looker_user.test", "email", name+"@example.com"),
 					resource.TestCheckResourceAttr("looker_user.test", "send_setup_link_on_create", "false"),
 				),
 			},
@@ -49,7 +49,7 @@ func TestAcc_UserWithSetupMail(t *testing.T) {
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr("looker_user.test", "first_name", name),
 					resource.TestCheckResourceAttr("looker_user.test", "last_name", name),
-					resource.TestCheckResourceAttr("looker_user.test", "email", fmt.Sprintf("%s@example.com", name)),
+					resource.TestCheckResourceAttr("looker_user.test", "email", name+"@example.com"),
 					resource.TestCheckResourceAttr("looker_user.test", "send_setup_link_on_create", "true"),
 				),
 			},

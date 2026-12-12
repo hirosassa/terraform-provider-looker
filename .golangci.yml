@@ -6,5 +6,26 @@ formatters:
 
 linters:
   enable:
-    - whitespace
+    - bodyclose
+    - copyloopvar
+    - durationcheck
+    - errchkjson
+    - errname
+    - errorlint
+    - exhaustive
+    - gocritic
+    - intrange
+    - misspell
+    - nilerr
+    - nilnil
+    - nolintlint
+    - noctx
+    - perfsprint
+    - testifylint
+    - thelper
+    - tparallel
+    - unconvert
     - unparam
+    - usestdlibvars
+    - wastedassign
+    - whitespace
