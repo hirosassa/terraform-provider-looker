@@ -6,6 +6,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBuildTwoPartID(t *testing.T) {
@@ -74,14 +75,13 @@ func TestParseTwoPartID(t *testing.T) {
 
 	for key, tt := range tests {
 		t.Run(key, func(t *testing.T) {
-			a := assert.New(t)
 			actualRes1, actualRes2, actualErr := parseTwoPartID(tt.id)
 			if tt.wantErr {
-				a.Error(actualErr)
+				require.Error(t, actualErr)
 			} else {
-				a.NoError(actualErr)
-				a.Equal(tt.wantRes1, actualRes1)
-				a.Equal(tt.wantRes2, actualRes2)
+				require.NoError(t, actualErr)
+				assert.Equal(t, tt.wantRes1, actualRes1)
+				assert.Equal(t, tt.wantRes2, actualRes2)
 			}
 		})
 	}

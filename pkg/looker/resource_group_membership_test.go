@@ -1,6 +1,7 @@
 package looker
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -86,7 +87,7 @@ func testAccCheckGroupMembershipExists(n string) resource.TestCheckFunc {
 			return fmt.Errorf("group membership setting not found from resources: %s", n)
 		}
 		if rs.Primary.ID == "" {
-			return fmt.Errorf("no group membership setting ID is set")
+			return errors.New("no group membership setting ID is set")
 		}
 
 		client := testAccProvider.Meta().(*apiclient.LookerSDK)

@@ -26,6 +26,7 @@ func TestProvider(t *testing.T) {
 }
 
 func testAccPreCheck(t *testing.T) {
+	t.Helper()
 	if err := os.Getenv("LOOKER_API_BASE_URL"); err == "" {
 		t.Fatal("LOOKER_API_BASE_URL must be set for acceptance tests")
 	}

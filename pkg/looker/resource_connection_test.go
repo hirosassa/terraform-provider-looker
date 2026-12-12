@@ -1,6 +1,7 @@
 package looker
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -45,7 +46,7 @@ func testAccCheckConnectionExists(n string) resource.TestCheckFunc {
 			return fmt.Errorf("connection setting not found from resources: %s", n)
 		}
 		if rs.Primary.ID == "" {
-			return fmt.Errorf("no connection setting ID is set")
+			return errors.New("no connection setting ID is set")
 		}
 
 		client := testAccProvider.Meta().(*apiclient.LookerSDK)

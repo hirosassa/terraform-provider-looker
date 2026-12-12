@@ -1,6 +1,7 @@
 package looker
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -95,7 +96,7 @@ func testAccCheckUserAttributeExists(n string) resource.TestCheckFunc {
 			return fmt.Errorf("user attribute setting not found from resources: %s", n)
 		}
 		if rs.Primary.ID == "" {
-			return fmt.Errorf("no user attribute setting ID is set")
+			return errors.New("no user attribute setting ID is set")
 		}
 
 		client := testAccProvider.Meta().(*apiclient.LookerSDK)
