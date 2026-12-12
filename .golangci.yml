@@ -14,6 +14,7 @@ linters:
     - errorlint
     - exhaustive
     - gocritic
+    - gosec
     - intrange
     - misspell
     - nilerr
@@ -21,6 +22,7 @@ linters:
     - nolintlint
     - noctx
     - perfsprint
+    - revive
     - testifylint
     - thelper
     - tparallel
@@ -29,3 +31,10 @@ linters:
     - usestdlibvars
     - wastedassign
     - whitespace
+
+  settings:
+    revive:
+      rules:
+        # Terraform SDK callbacks must accept ctx even when unused.
+        - name: unused-parameter
+          disabled: true
